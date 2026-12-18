@@ -1,0 +1,50 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+      - uses: Swatinem/rust-cache@v2
+      - name: Install Mesa (software OpenGL ES for the render test)
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libegl1 libgles2 libegl-mesa0 libgl1-mesa-dri
+      - run: cargo fmt --all --check
+      - run: cargo clippy --workspace --all-targets --features android-check -- -D warnings
+      - run: cargo clippy --workspace --all-targets --features headless -- -D warnings
+      - run: cargo test --workspace
+      - name: Render test
+        run: cargo test --features headless --test render
+      - name: Asset pack matches its sources
+        run: cargo xtask check
+
+  apk:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android, armv7-linux-androideabi
+      - uses: Swatinem/rust-cache@v2
+      - name: Build APK
+        # The runner image ships the Android SDK, build-tools, platforms and NDK.
+        run: ANDROID_NDK_HOME="$ANDROID_NDK_LATEST_HOME" ./build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flag-guesser-debug-apk
+          path: flag-guesser.apk

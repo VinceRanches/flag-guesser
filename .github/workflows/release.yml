@@ -1,0 +1,54 @@
+name: release
+
+# Push a tag like v1.0.0 (matching versionName in android/AndroidManifest.xml
+# and version in Cargo.toml) to publish a signed APK as a GitHub release.
+#
+# Needs these repository secrets:
+#   ANDROID_KEYSTORE_BASE64   the release keystore, base64-encoded
+#   ANDROID_KEYSTORE_PASSWORD its password (also used for the key)
+#   ANDROID_KEY_ALIAS         the key alias
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the tag matches the app version
+        run: |
+          manifest="$(sed -n 's/.*android:versionName="\([^"]*\)".*/\1/p' android/AndroidManifest.xml)"
+          cargo="$(sed -n 's/^version = "\([^"]*\)"/\1/p' Cargo.toml | head -1)"
+          if [[ "$GITHUB_REF_NAME" != "v$manifest" || "$manifest" != "$cargo" ]]; then
+            echo "Tag $GITHUB_REF_NAME, manifest $manifest and Cargo.toml $cargo must agree" >&2
+            exit 1
+          fi
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android, armv7-linux-androideabi
+      - uses: Swatinem/rust-cache@v2
+      - name: Build signed APK
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: |
+          if [[ -z "$KEYSTORE_BASE64" ]]; then
+            echo "Missing ANDROID_KEYSTORE_BASE64 secret, see the README" >&2
+            exit 1
+          fi
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
+          KEYSTORE="$RUNNER_TEMP/release.jks" ANDROID_NDK_HOME="$ANDROID_NDK_LATEST_HOME" ./build.sh
+          mv flag-guesser.apk "flag-guesser-$GITHUB_REF_NAME.apk"
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" "flag-guesser-$GITHUB_REF_NAME.apk" --title "$GITHUB_REF_NAME" --generate-notes
