@@ -1,0 +1,40 @@
+[package]
+name = "flagguesser"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.88"
+description = "A flag quiz for Android, written in Rust on top of NativeActivity, OpenGL ES 3 and tiny-skia."
+license = "MIT"
+repository = "https://github.com/VinceRanches/flag-guesser"
+readme = "README.md"
+keywords = ["android", "game", "quiz", "opengl-es", "flags"]
+categories = ["games"]
+publish = false
+
+[lib]
+# cdylib is what Android loads (libflagguesser.so); rlib lets tests and examples link the crate.
+crate-type = ["cdylib", "rlib"]
+
+[features]
+# Off-screen rendering on desktop Linux through Mesa's EGL + GLES 3 (used for screenshots).
+headless = []
+# Type-checks the Android glue on any host: `cargo check --features android-check`.
+android-check = []
+
+[dependencies]
+tiny-skia = { version = "0.12", default-features = false, features = ["std", "simd"] }
+miniz_oxide = "0.9"
+
+[[example]]
+name = "screenshots"
+required-features = ["headless"]
+
+[workspace]
+members = [".", "xtask"]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
