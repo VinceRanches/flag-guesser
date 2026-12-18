@@ -1,0 +1,199 @@
+# One flag per line, in pack order (grouped by region).
+# file | name | aliases... ; palette (3 × RGB) ; signature
+# The palette colours the backdrop ribbons. The signature is opaque
+# data carried over from the original pack.
+000-albania.svg | Albania ; ff0000200000700000 ; 568e20351b5ab1555dbebd78
+001-andorra.svg | Andorra ; d0103a0018a8fedf00 ; 192165b495a5059bbe7da296
+002-austria.svg | Austria ; ed2939fffffff15e6a ; 4210294f0a17145bab1c6a3a
+003-belarus.svg | Belarus | Belorussia ; d94951357b37f9e4e5 ; 607e10797a869e70319789c2
+004-belgium.svg | Belgium ; 000000fae042ed2939 ; 55658521405dbd8f5a1d0135
+005-bosnia-and-herzegovina.svg | Bosnia and Herzegovina | Bosnia ; 002395fecb00ffffff ; 95bab8af0163b421199611bb
+006-bulgaria.svg | Bulgaria ; ffffff00966ed62612 ; 25229a09261f4261134939a8
+007-croatia.svg | Croatia ; c8102e001489ffffff ; ab1c6a5b3a9f101e8b11a60a
+008-cyprus.svg | Cyprus ; ffffffd78010d78010 ; 3c5023364f2c3b0c93b31a1f
+009-czechia.svg | Czechia | Czech Republic ; f0f3f6d7141a11457e ; 9a251f2206264941a8b2773f
+010-denmark.svg | Denmark ; c60c30fffffff0c2cb ; 1418ac291e56023077b18e1a
+011-estonia.svg | Estonia ; 0072ce000000ffffff ; 505f0c0fb324a9c154639c43
+012-finland.svg | Finland ; ffffff003580003580 ; 50b3220f3b083c5c239cb89d
+013-france.svg | France ; 051440ffffffec1920 ; a8ac139f41299977aa439a1e
+014-germany.svg | Germany ; 000000dd0000ffce00 ; 8f7a7f75555d1b910465bd92
+015-greece.svg | Greece | Hellas ; 0d5eafffffff4a86c3 ; a9a188a6a38750933b0c5f23
+016-hungary.svg | Hungary ; ce2939ffffff477050 ; 1c02ab534207811417585b6a
+017-iceland.svg | Iceland ; 003087d50032ffffff ; b863bbb59d9ca6ba34072b96
+018-ireland.svg | Ireland | Republic of Ireland ; 009a44ffffffff8200 ; 137482a881370d645c086106
+019-italy.svg | Italy ; 008c45ffffffcd212a ; a812820dac3f85b061069910
+020-latvia.svg | Latvia ; 9d2235ffffffffffff ; 0a4d1c2910021eb29f7e5b07
+021-liechtenstein.svg | Liechtenstein ; ce1126002b7f002b7f ; bea5414c96bb34807eba6311
+022-lithuania.svg | Lithuania ; ffb81c8f4635046a38 ; 4651b49ea2577ea09b5e738d
+023-luxembourg.svg | Luxembourg ; ef3340ffffff00a3e0 ; abc110021c4f4207a9b68781
+024-malta.svg | Malta ; c8102effffffffffff ; 300a4d1a3cac1f4f1e7799c0
+025-moldova.svg | Moldova ; c8102e003da5ffd100 ; 0121659bbe7b2eb4a295a085
+026-monaco.svg | Monaco ; ce1126ffffffffffff ; 4f383018243cacb70a997729
+027-montenegro.svg | Montenegro ; c40308d3ae3bd3ae3b ; 5a568e35c0271d407e5500bd
+028-netherlands.svg | Netherlands | Holland | The Netherlands ; ae1c28ffffff21468b ; ab0710a6145b6a3a02a19f17
+029-north-macedonia.svg | North Macedonia | Macedonia ; d82126f6dd2ee26029 ; 5a354055271b7e97a2515667
+030-norway.svg | Norway ; ba0c2f00205bffffff ; 410a9f07bb14b12b1c18b554
+031-poland.svg | Poland ; ffffffdc143cdc143c ; 9a09253c1802300aac220649
+032-portugal.svg | Portugal ; ff0000006600caca00 ; 00759185555e90566e1b7b8e
+033-romania.svg | Romania ; 002b7ffcd116ce1126 ; 651901957b9ba2be85b45e72
+034-russia.svg | Russia | Russian Federation ; a32c3dffffff0032a0 ; 259a0609261f0c544cb39d41
+035-san-marino.svg | San Marino ; 8bb9d7ffffff6e6953 ; 930850b63c5fb9a33bb30c69
+036-serbia.svg | Serbia ; e40046f6f6f625375e ; 1a4f54b7b24177b5bb1e382b
+037-slovakia.svg | Slovakia ; ee1c25ffffff0b4ea2 ; 2226069a091f4c4842497741
+038-slovenia.svg | Slovenia ; ff0000005ce5ffffff ; 252206099a1f4c3639425077
+039-spain.svg | Spain ; c60b1effc400ffc400 ; 5a40351d1b71a255bd6e9b51
+040-sweden.svg | Sweden ; 006aa7fecc00fecc00 ; 2a6f94bfba66058395a0197f
+041-switzerland.svg | Switzerland | Swiss Confederation ; da291cffffffffffff ; 5a0299ac560a8e143542409a
+042-ukraine.svg | Ukraine ; 0057b7ffd700ffd700 ; 28bf7f837d6f19ba6d0595af
+043-united-kingdom.svg | United Kingdom | UK | Great Britain | Britain ; c8102efcf0f2012169 ; bbb59c9d7711071e9fb24154
+044-vatican-city.svg | Vatican City | Vatican | Holy See ; ffe000ffffffad9b66 ; 083332647450373c2312b35c
+045-afghanistan.svg | Afghanistan ; 000000007a36d32011 ; 7a78c2753d319e55575d4ead
+046-armenia.svg | Armenia ; d900120033a0f2a800 ; 197021457db4a201be9b4165
+047-azerbaijan.svg | Azerbaijan ; 6b7f3600b9e4ed2939 ; 036c3e83c17a866031a44557
+048-bahrain.svg | Bahrain ; ce1126ffffffffffff ; 184d561a0ac0b13c4c1f7729
+049-bangladesh.svg | Bangladesh ; 006a4ef42a41f42a41 ; 9e4e57892d8d7e8086600344
+050-bhutan.svg | Bhutan ; ffd520ff7817e8ddb6 ; 1d46a0512c409b3366271655
+051-brunei.svg | Brunei | Brunei Darussalam ; f7e017ffffff000000 ; 2c32643708517f9b8f66af50
+052-cambodia.svg | Cambodia ; 032ea1e00025a1a1a1 ; a5631115be96489db59cbb6d
+053-china.svg | China | People's Republic of China | PRC ; ee1c25fdf003fdf003 ; 5a40561d558e7ebe291b0027
+054-georgia.svg | Georgia ; ffffffff0000ff0000 ; 3c0838504f991a1f30187743
+055-india.svg | India ; ff9933128807ffffff ; 811053646b79125958083974
+056-indonesia.svg | Indonesia ; ff0000ffffffffffff ; 1a4f368e3cb7245618ac3043
+057-iran.svg | Iran ; ffffff239f40da0000 ; 3f6b5842531002615281871c
+058-iraq.svg | Iraq ; ce1126000000ffffff ; 5b6a8b07b1531c521002580a
+059-israel.svg | Israel ; ffffff0038b8809cdb ; b3a1a69350a976230fa3080c
+060-japan.svg | Japan ; ffffffbc002dbc002d ; 085036231a181f4f304d770c
+061-jordan.svg | Jordan ; 0d0203007a3d8d0c1a ; 4b7a752dc28a92579e784e58
+062-kazakhstan.svg | Kazakhstan ; 00afcaafbe4750b68e ; c1bc8388592fb98ca36f6828
+063-kuwait.svg | Kuwait ; 007a3dce1126ffffff ; 58396b52a810135c4241b09f
+064-kyrgyzstan.svg | Kyrgyzstan | Kirghizstan | Kyrgyz Republic ; ee2737fbbb0bf36026 ; 355a1d557e562729021b7d8e
+065-laos.svg | Laos | Lao ; ce1126002868ffffff ; 1e9fbebb15b59677b14470a5
+066-lebanon.svg | Lebanon ; ed1c24ffffff00a651 ; 0239105329ab610a816b3f4f
+067-malaysia.svg | Malaysia ; ffffffcc0000000066 ; 772b9f1a9c0d1eb74124b254
+068-maldives.svg | Maldives | The Maldives ; d21034007e3a007e3a ; 7ebe7cc27041a2576080355a
+069-mongolia.svg | Mongolia ; da20320066b3f5ab0d ; 7ebe4092445a351548a5196d
+070-myanmar.svg | Myanmar | Burma ; fecb00bc4b3834b233 ; 16a0b47b735e7c6e849ba232
+071-nepal.svg | Nepal ; a51d52003893ffffff ; 63114dbb14b51e4c419c5415
+072-north-korea.svg | North Korea | DPRK ; ed1c27024fa2ffffff ; 9c63344c259d119aab2b4577
+073-oman.svg | Oman ; db161b376507ffffff ; b099ac9a1f095606b1259c29
+074-pakistan.svg | Pakistan ; 01411cffffffffffff ; 794e50524d4b530c54aabbb5
+075-palestine.svg | Palestine | State of Palestine ; 000000007a3dffffff ; 3d52588b3f5b6a763a534e8a
+076-philippines.svg | Philippines | The Philippines ; 1045adce1126ffffff ; 6315a52530489c9abe112241
+077-qatar.svg | Qatar ; 8d1b3dffffffffffff ; 3018143c54471eaa794c0a77
+078-saudi-arabia.svg | Saudi Arabia | KSA ; 006c354091689fc7b3 ; 9e57312dbf98898a8290164b
+079-singapore.svg | Singapore ; ffffffed2939ed2939 ; 1a38023c1808249942301729
+080-south-korea.svg | South Korea | Korea | Republic of Korea ; ffffff101010334187 ; 083c0cb3233b0f36aa5ca6a1
+081-sri-lanka.svg | Sri Lanka ; ffbe298d153a00534e ; 167162b49ea21d9b27215e8d
+082-syria.svg | Syria | Syrian Arab Republic ; 007a3d000000ffffff ; 4b586a5b3a3f8b39764e5382
+083-tajikistan.svg | Tajikistan ; ffffffcc0000006600 ; 105b6a3a42391c818b5807ab
+084-thailand.svg | Thailand ; a519312d2a4af4f5f8 ; 9cb2241e414d14779d222baa
+085-timor-leste.svg | Timor-Leste | East Timor ; de2f20000000ffc726 ; 5a35407e1d04bd5db12956be
+086-turkiye.svg | Türkiye | Turkey | Turkiye ; e30a17fdeff0fdeff0 ; 8e355aac2900c0300ab11b40
+087-turkmenistan.svg | Turkmenistan ; 00843da54133876f35 ; 4e9e3198c244607e892d8016
+088-united-arab-emirates.svg | United Arab Emirates | UAE | Emirates ; c8102e00843dffffff ; 3f39526b108b5b4b6a3a1cb0
+089-uzbekistan.svg | Uzbekistan ; 1eb53affffff0099b5 ; 8776a969a181a60f823993a3
+090-vietnam.svg | Vietnam ; da251dfcf202fcf202 ; 35401d55297e56271b8ebeb1
+091-yemen.svg | Yemen ; ce1126ffffff000000 ; 6a3a8b07531cb1521002580a
+092-algeria.svg | Algeria ; ffffff006233d21034 ; a83fb0500c13587782aa1009
+093-angola.svg | Angola ; cc092f000000f29b0c ; bdb155788b7ac2922d8f753a
+094-benin.svg | Benin ; 008751fcd116e8112d ; 6267857ba2736e9b9e717c21
+095-botswana.svg | Botswana ; 6da9d2000000ffffff ; b993b623a388ae0f3b0b6950
+096-burkina-faso.svg | Burkina Faso ; 009e49ef2b2def2b2d ; c2037c73868057447e317071
+097-burundi.svg | Burundi ; ffffff1eb53ace1126 ; 4239063f136b105877a88130
+098-cameroon.svg | Cameroon ; fcd116007a5ece1126 ; 5ea2719e6e738d519b677c7b
+099-cape-verde.svg | Cape Verde | Cabo Verde ; 003893ffffffcf2027 ; a611b89d9ca14c34ba48ab96
+100-central-african-republic.svg | Central African Republic | CAR ; dfba11ffffff289728 ; 378176591239086b332c7461
+101-chad.svg | Chad ; 00205bffcd00c8102e ; 2119017bb40495a27d85be55
+102-comoros.svg | Comoros ; 3b7d96f2c2207a9f2d ; 6f46165e2851329ba06d6294
+103-congo.svg | Congo | Republic of the Congo | Congo Brazzaville ; 009543dc241ffbde4a ; 855e7b6e7ca2621d5a97ad55
+104-dr-congo.svg | DR Congo | DRC | Democratic Republic of the Congo | Democratic Republic of Congo | Congo Kinshasa ; 007fffce1021e7d027 ; bcc1453e886d6c832fb62886
+105-djibouti.svg | Djibouti ; 7dbbea12ad2bd9ebf9 ; 5993b923b6ae5f8776a36481
+106-egypt.svg | Egypt ; ce1126000000ffffff ; 5b3a8b0753b11c521002580a
+107-equatorial-guinea.svg | Equatorial Guinea ; b8313b3e9a00ffffff ; 3f3958100214422981536137
+108-eritrea.svg | Eritrea ; cf162b618f2b6074bc ; 7ea445867a6d702f4480be35
+109-eswatini.svg | Eswatini | Swaziland ; 3e5eb9b10c0cffd900 ; 1945346c21011b48a28d7ebe
+110-ethiopia.svg | Ethiopia ; 078930da121aedd314 ; 5e719e62677c84a297735727
+111-gabon.svg | Gabon ; 009e60fcd1163a75c4 ; 28986694a49e846e83bf722a
+112-gambia.svg | Gambia | The Gambia ; ce11263a77280c1c8c ; 4480be41897a97867e7196c2
+113-ghana.svg | Ghana ; ce1126006b3ffcd116 ; 979e8d6273a26e72277d515e
+114-guinea.svg | Guinea ; ce1126fcd116009460 ; 73a2a47c8d7b7184215e9b6e
+115-guinea-bissau.svg | Guinea-Bissau | Guinea Bissau ; fcd116009e49ce1126 ; 72a271a4845e9b7c8d60627b
+116-ivory-coast.svg | Ivory Coast | Cote d'Ivoire ; f77f00ffffff009e60 ; 1282130681086437a858612c
+117-kenya.svg | Kenya ; 000000006600bb0000 ; 7a3d2d5d928a78c2200eb1bd
+118-lesotho.svg | Lesotho ; ffffff00209f009543 ; a6a1593b87a9634b1cb85282
+119-liberia.svg | Liberia ; bf0a30ffffff002868 ; 0a9fb2412b9c4307181a301e
+120-libya.svg | Libya ; 000000e70013239e46 ; c27a5d2d75bd003dadb1a755
+121-madagascar.svg | Madagascar ; fffffffc3d32007e3a ; 031081304d42b0184f374a60
+122-malawi.svg | Malawi ; ce112634782b000000 ; 75782d3dc2925db1707e030e
+123-mali.svg | Mali ; 14b53afcd116ce1126 ; 855e21a2677284657c731971
+124-mauritania.svg | Mauritania ; 00a95cd01c1fdfd10c ; a2447260736e7b675e627157
+125-mauritius.svg | Mauritius ; ea28391a206dffd500 ; 7140658d21192797012e7055
+126-morocco.svg | Morocco ; b7312c006341006341 ; 5a55403544be9e140345b115
+127-mozambique.svg | Mozambique ; f6c6070e6b65000000 ; a7940e8d9e2aaf51958fbf98
+128-namibia.svg | Namibia ; 109c4f003580d21034 ; 86be157060c25731447ca589
+129-niger.svg | Niger ; e052060db02bffffff ; 371053427939ab596b1c5802
+130-nigeria.svg | Nigeria ; 008751ffffffffffff ; 131274a84e5c76594b87523f
+131-rwanda.svg | Rwanda ; 00a1dee5be0120603d ; 3ebf2a2f6fbc289e4e8dc18a
+132-sao-tome-and-principe.svg | São Tomé and Príncipe | Sao Tome ; 12ad2bffce00c61a34 ; 73a4987b8d6e7271465e9ea2
+133-senegal.svg | Senegal ; 00853fe31b23fdef42 ; 677b5e21a2130497a8656e71
+134-seychelles.svg | Seychelles ; d62828208b56003f87 ; 80607e7089be31039e63c257
+135-sierra-leone.svg | Sierra Leone ; 1eb53affffff0072c6 ; a959a1a6760f3b39171c8288
+136-somalia.svg | Somalia ; 4189ddffffffffffff ; a3a90fb993c1b65f3ea13b23
+137-south-africa.svg | South Africa | RSA ; 007749e2483e001489 ; 317086579e4e807e600344ba
+138-south-sudan.svg | South Sudan | S Sudan ; 078930000c1000b6f2 ; 3d757a4e8c4b572dc29ead98
+139-sudan.svg | Sudan ; d21034000000ffffff ; 5b6a3a58b1075d52530a1002
+140-tanzania.svg | Tanzania ; 100e021eb53a10a7d1 ; ad8a3e98c278573d4e2dc194
+141-togo.svg | Togo ; 006a4effce00d21034 ; 71a29e72738431627d5e916e
+142-tunisia.svg | Tunisia ; e70013ffffffffffff ; 56ac352900c01b5a0ab14030
+143-uganda.svg | Uganda ; 000000fcdc04d90000 ; 0e5d55271b04bd915a927565
+144-zambia.svg | Zambia ; 198a00ec7c00ad3a0c ; 574e6e7e9e20918416ad7598
+145-zimbabwe.svg | Zimbabwe ; 005e00efc500d92020 ; 8d20a25a9e90716e558f7e1d
+146-antigua-and-barbuda.svg | Antigua and Barbuda | Antigua ; c110240000000072c6 ; b1be7a5d7e15754544552dbd
+147-argentina.svg | Argentina ; 74acdfffffffffffff ; b923b65fa33b88a90fae6908
+148-bahamas.svg | Bahamas | The Bahamas ; 007082000000efba2a ; a77f286f9e2d95baa4bf3d51
+149-barbados.svg | Barbados ; 00267fffc726000000 ; ba0521af6519b801b4bbb596
+150-belize.svg | Belize ; 171696d90f19d3d3eb ; a54115bb34beb511630770ba
+151-bolivia.svg | Bolivia ; d3201134762df0e53c ; 711d709e6e855a7303627c60
+152-brazil.svg | Brazil ; 009b3aeeda04002776 ; 57af849e4e6e6fba80a4738d
+153-canada.svg | Canada ; d52b1effffffffffff ; ac299a494f1a0a181f563602
+154-chile.svg | Chile ; d52b1effffff0039a6 ; 091f25220629994c49264877
+155-colombia.svg | Colombia ; fcd116003893ce1126 ; a0b421a2735e196227166572
+156-costa-rica.svg | Costa Rica ; 002b7fffffffce1126 ; 9d635411b0482b77bb4cb5b8
+157-cuba.svg | Cuba ; 0d2989ffffffcf142b ; 9c63112bb80748bb9fb5771c
+158-dominica.svg | Dominica ; 006b3fb93837fcd116 ; 4e3171578d7e16626e5e98af
+159-dominican-republic.svg | Dominican Republic ; 002d62ce1126ffffff ; 4107771e1c140ab1bb11aba8
+160-ecuador.svg | Ecuador ; ffdd00cf4827034a92 ; 9bb44616195ea2016e732162
+161-el-salvador.svg | El Salvador ; 0047abffffff3f75c0 ; a6a93b0f76ab63871cb3b811
+162-grenada.svg | Grenada ; ce1126fcd116007a5e ; 7262737c5e7b718d219b8544
+163-guatemala.svg | Guatemala ; 4997d0ffffffffffff ; 88930fb95fa923b63bc150a1
+164-guyana.svg | Guyana ; 30b06bc11024ecc415 ; 7273847ca28d6e7b716c6f80
+165-haiti.svg | Haiti ; 00209fd21034d21034 ; 15be96344c41630111804544
+166-honduras.svg | Honduras ; 0d3b99ffffff496cb2 ; a1a9631c763babb80f110787
+167-jamaica.svg | Jamaica ; ffb81c207f44000000 ; 7f949e16782d57514eafbf98
+168-mexico.svg | Mexico ; 006847ce1126ffffff ; 130dacb05c3f82129f857709
+169-nicaragua.svg | Nicaragua ; 0067c6ffffff3f8dd4 ; a187a60f883b59a39376b317
+170-panama.svg | Panama ; ffffffa6192e002855 ; 1c1ebb77509f0754140db54d
+171-paraguay.svg | Paraguay ; d52b1e0038a8ffffff ; 1c0710a6a1170263426a5b9f
+172-peru.svg | Peru ; d91023ffffff96c38a ; 990a8ea8290d5613b11a1849
+173-saint-kitts-and-nevis.svg | Saint Kitts and Nevis | St Kitts and Nevis | Saint Kitts | St Kitts ; 100e02009e49d63523 ; 7e2d558cc27a7c926757446e
+174-saint-lucia.svg | Saint Lucia | St Lucia ; 66ccffdcb714000000 ; b9b65f932369a3883ebcc183
+175-saint-vincent.svg | Saint Vincent | St Vincent | Saint Vincent and the Grenadines | St Vincent and the Grenadines ; fcd022007c2e002674 ; 95989eba052151164ebf7265
+176-suriname.svg | Suriname ; 007a33c8102effffff ; 9ca84958133f5c5403799e77
+177-trinidad-and-tobago.svg | Trinidad and Tobago | Trinidad ; ce1126000000ffffff ; 5dbe56923a6a5b0a30ac8e8b
+178-united-states.svg | United States | USA | US | United States of America | America ; b22234e7e7ed3c3b6e ; 541477b71e2b9f9c09241c9a
+179-uruguay.svg | Uruguay ; ffffff0038a8e4d8c9 ; 3b500ca1a623630822a93c0f
+180-venezuela.svg | Venezuela ; 9b1840ffcc0000247d ; 9ba0166521511946019505a2
+181-australia.svg | Australia ; 012169feeff2e4002b ; bb41112bbab8961e159c9f63
+182-fiji.svg | Fiji ; 69b3e7c8102efcf0f2 ; b9935f23c1a3ae8817b2693b
+183-kiribati.svg | Kiribati ; c81010f8e1e1183070 ; 1ab241241c9f075677962bab
+184-marshall-islands.svg | Marshall Islands ; 003087ffffffe57200 ; 11ba63a6bb9db505a19c96ab
+185-micronesia.svg | Micronesia | Federated States of Micronesia ; 75b2dd75b2dd75b2dd ; 93b65fae2388a3693e0f3bc1
+186-nauru.svg | Nauru ; 002b7fffc61e3f5167 ; 95b805bbb5116315af219680
+187-new-zealand.svg | New Zealand | Aotearoa ; 012169c8102efcf0f2 ; b5412b11ba1eb815969f079c
+188-palau.svg | Palau ; 0099ffeff810eff810 ; 3e68c1888328ae6fa3b9a92a
+189-papua-new-guinea.svg | Papua New Guinea | PNG ; 41060cc21024f9c517 ; 5d55c2b127be7e1b04925a65
+190-samoa.svg | Samoa ; ce1126002b7f002b7f ; 15a541b17e35442156925a80
+191-solomon-islands.svg | Solomon Islands | Solomons ; 215b330051bafcd116 ; 4e9e2a2883baaf5731167fa7
+192-tonga.svg | Tonga ; c10000ffffffffffff ; 568e301b0a18b1ac291f1e35
+193-tuvalu.svg | Tuvalu ; 009cdec8102efcf0f2 ; 3e17b688a3bca9680f59872f
+194-vanuatu.svg | Vanuatu ; b70e2e00954335040d ; 78607a2dbd44575d803d7e70

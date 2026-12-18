@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8192 4312" width="256" height="134">
+  <path fill="#75b2dd" d="M0 0L8192 0L8192 4312L0 4312Z"/>
+  <path fill="#ffffff" d="M4096 431L3963 841L4168 908"/>
+  <path fill="#ffffff" d="M4096 431L4229 841L4024 908"/>
+  <path fill="#ffffff" d="M4506 729L4075 729L4075 945"/>
+  <path fill="#ffffff" d="M4506 729L4157 983L4031 808"/>
+  <path fill="#ffffff" d="M4349 1211L4216 801L4011 868"/>
+  <path fill="#ffffff" d="M4349 1211L4001 958L4127 783"/>
+  <path fill="#ffffff" d="M3843 1211L4191 958L4065 783"/>
+  <path fill="#ffffff" d="M3843 1211L3976 801L4181 868"/>
+  <path fill="#ffffff" d="M3686 729L4035 983L4161 808"/>
+  <path fill="#ffffff" d="M3686 729L4117 729L4117 945"/>
+  <path fill="#ffffff" d="M5821 2156L5411 2023L5344 2228"/>
+  <path fill="#ffffff" d="M5821 2156L5411 2289L5344 2084"/>
+  <path fill="#ffffff" d="M5523 2566L5523 2135L5307 2135"/>
+  <path fill="#ffffff" d="M5523 2566L5269 2217L5444 2090"/>
+  <path fill="#ffffff" d="M5041 2409L5451 2276L5384 2071"/>
+  <path fill="#ffffff" d="M5041 2409L5294 2060L5468 2187"/>
+  <path fill="#ffffff" d="M5041 1902L5294 2251L5468 2124"/>
+  <path fill="#ffffff" d="M5041 1902L5451 2036L5384 2241"/>
+  <path fill="#ffffff" d="M5523 1746L5269 2095L5444 2221"/>
+  <path fill="#ffffff" d="M5523 1746L5523 2177L5307 2177"/>
+  <path fill="#ffffff" d="M4096 3880L4229 3470L4024 3404"/>
+  <path fill="#ffffff" d="M4096 3880L3963 3470L4168 3404"/>
+  <path fill="#ffffff" d="M3686 3582L4117 3582L4117 3367"/>
+  <path fill="#ffffff" d="M3686 3582L4035 3329L4161 3503"/>
+  <path fill="#ffffff" d="M3843 3100L3976 3511L4181 3444"/>
+  <path fill="#ffffff" d="M3843 3100L4191 3354L4065 3528"/>
+  <path fill="#ffffff" d="M4349 3100L4001 3354L4127 3528"/>
+  <path fill="#ffffff" d="M4349 3100L4216 3511L4011 3444"/>
+  <path fill="#ffffff" d="M4506 3582L4157 3329L4031 3503"/>
+  <path fill="#ffffff" d="M4506 3582L4075 3582L4075 3367"/>
+  <path fill="#ffffff" d="M2371 2156L2781 2289L2848 2084"/>
+  <path fill="#ffffff" d="M2371 2156L2781 2023L2848 2228"/>
+  <path fill="#ffffff" d="M2669 1746L2669 2177L2885 2177"/>
+  <path fill="#ffffff" d="M2669 1746L2923 2095L2748 2221"/>
+  <path fill="#ffffff" d="M3151 1902L2741 2036L2808 2241"/>
+  <path fill="#ffffff" d="M3151 1902L2898 2251L2724 2124"/>
+  <path fill="#ffffff" d="M3151 2409L2898 2060L2724 2187"/>
+  <path fill="#ffffff" d="M3151 2409L2741 2276L2808 2071"/>
+  <path fill="#ffffff" d="M2669 2566L2923 2217L2748 2090"/>
+  <path fill="#ffffff" d="M2669 2566L2669 2135L2885 2135"/>
+</svg>

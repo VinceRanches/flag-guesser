@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8192 4096" width="256" height="128">
+  <clipPath id="c0"><path d="M0 0L8192 0L8192 4096L0 4096Z"/></clipPath>
+  <g clip-path="url(#c0)">
+    <path fill="#002395" d="M0 0L8192 0L8192 4096L0 4096Z"/>
+    <path fill="#fecb00" d="M2171 0L6267 0L6267 4096Z"/>
+    <path fill="#ffffff" d="M1205 269L1434 -435L1662 269L1063 -166L1804 -166Z"/>
+    <path fill="#ffffff" d="M1717 781L1946 77L2174 781L1575 346L2316 346Z"/>
+    <path fill="#ffffff" d="M2229 1293L2458 589L2686 1293L2087 858L2828 858Z"/>
+    <path fill="#ffffff" d="M2741 1805L2970 1101L3198 1805L2599 1370L3340 1370Z"/>
+    <path fill="#ffffff" d="M3253 2317L3482 1613L3710 2317L3111 1882L3852 1882Z"/>
+    <path fill="#ffffff" d="M3765 2829L3994 2125L4222 2829L3623 2394L4364 2394Z"/>
+    <path fill="#ffffff" d="M4277 3341L4506 2637L4734 3341L4135 2906L4876 2906Z"/>
+    <path fill="#ffffff" d="M4789 3853L5018 3149L5246 3853L4647 3418L5388 3418Z"/>
+    <path fill="#ffffff" d="M5301 4365L5530 3661L5758 4365L5159 3930L5900 3930Z"/>
+  </g>
+</svg>
