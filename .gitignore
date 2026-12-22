@@ -5,3 +5,4 @@
 *.jks
 *.keystore
 .DS_Store
+xcuserdata/

@@ -1,0 +1,410 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXAggregateTarget section */
+		F1A600000000000000000001 /* RustCore */ = {
+			isa = PBXAggregateTarget;
+			buildConfigurationList = F1A600000000000000000011 /* Build configuration list for PBXAggregateTarget "RustCore" */;
+			buildPhases = (
+				F1A600000000000000000021 /* Build libflagguesser.a */,
+			);
+			dependencies = (
+			);
+			name = RustCore;
+			productName = RustCore;
+		};
+/* End PBXAggregateTarget section */
+
+/* Begin PBXBuildFile section */
+		F1A600000000000000000031 /* libflagguesser.a in Frameworks */ = {isa = PBXBuildFile; fileRef = F1A600000000000000000041 /* libflagguesser.a */; };
+		F1A600000000000000000032 /* libflagguesser.a in Frameworks */ = {isa = PBXBuildFile; fileRef = F1A600000000000000000041 /* libflagguesser.a */; };
+		F1A600000000000000000033 /* docs in Resources */ = {isa = PBXBuildFile; fileRef = F1A600000000000000000047 /* docs */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		F1A600000000000000000051 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F1A6000000000000000000F0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = F1A600000000000000000001;
+			remoteInfo = RustCore;
+		};
+		F1A600000000000000000052 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F1A6000000000000000000F0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = F1A600000000000000000001;
+			remoteInfo = RustCore;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		F1A600000000000000000041 /* libflagguesser.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; path = libflagguesser.a; sourceTree = BUILT_PRODUCTS_DIR; };
+		F1A600000000000000000042 /* FlagGuesser.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FlagGuesser.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F1A600000000000000000043 /* FlagGuesserTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FlagGuesserTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		F1A600000000000000000044 /* flagguesser.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = flagguesser.h; path = include/flagguesser.h; sourceTree = "<group>"; };
+		F1A600000000000000000045 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		F1A600000000000000000046 /* build-rust.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; path = "build-rust.sh"; sourceTree = "<group>"; };
+		F1A600000000000000000047 /* docs */ = {isa = PBXFileReference; lastKnownFileType = folder; name = docs; path = ../docs; sourceTree = SOURCE_ROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		F1A600000000000000000061 /* FlagGuesser */ = {isa = PBXFileSystemSynchronizedRootGroup; path = FlagGuesser; sourceTree = "<group>"; };
+		F1A600000000000000000062 /* Shared */ = {isa = PBXFileSystemSynchronizedRootGroup; path = Shared; sourceTree = "<group>"; };
+		F1A600000000000000000063 /* FlagGuesserTests */ = {isa = PBXFileSystemSynchronizedRootGroup; path = FlagGuesserTests; sourceTree = "<group>"; };
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		F1A600000000000000000071 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F1A600000000000000000031 /* libflagguesser.a in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F1A600000000000000000072 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F1A600000000000000000032 /* libflagguesser.a in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		F1A600000000000000000081 = {
+			isa = PBXGroup;
+			children = (
+				F1A600000000000000000061 /* FlagGuesser */,
+				F1A600000000000000000062 /* Shared */,
+				F1A600000000000000000063 /* FlagGuesserTests */,
+				F1A600000000000000000047 /* docs */,
+				F1A600000000000000000044 /* flagguesser.h */,
+				F1A600000000000000000046 /* build-rust.sh */,
+				F1A600000000000000000045 /* Info.plist */,
+				F1A600000000000000000082 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		F1A600000000000000000082 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				F1A600000000000000000042 /* FlagGuesser.app */,
+				F1A600000000000000000043 /* FlagGuesserTests.xctest */,
+				F1A600000000000000000041 /* libflagguesser.a */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		F1A600000000000000000002 /* FlagGuesser */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F1A600000000000000000012 /* Build configuration list for PBXNativeTarget "FlagGuesser" */;
+			buildPhases = (
+				F1A600000000000000000091 /* Sources */,
+				F1A600000000000000000071 /* Frameworks */,
+				F1A600000000000000000093 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				F1A6000000000000000000A1 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				F1A600000000000000000061 /* FlagGuesser */,
+				F1A600000000000000000062 /* Shared */,
+			);
+			name = FlagGuesser;
+			productName = FlagGuesser;
+			productReference = F1A600000000000000000042 /* FlagGuesser.app */;
+			productType = "com.apple.product-type.application";
+		};
+		F1A600000000000000000003 /* FlagGuesserTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F1A600000000000000000013 /* Build configuration list for PBXNativeTarget "FlagGuesserTests" */;
+			buildPhases = (
+				F1A600000000000000000092 /* Sources */,
+				F1A600000000000000000072 /* Frameworks */,
+				F1A600000000000000000094 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				F1A6000000000000000000A2 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				F1A600000000000000000062 /* Shared */,
+				F1A600000000000000000063 /* FlagGuesserTests */,
+			);
+			name = FlagGuesserTests;
+			productName = FlagGuesserTests;
+			productReference = F1A600000000000000000043 /* FlagGuesserTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		F1A6000000000000000000F0 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2730;
+				LastUpgradeCheck = 2730;
+			};
+			buildConfigurationList = F1A600000000000000000010 /* Build configuration list for PBXProject "FlagGuesser" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = F1A600000000000000000081;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = F1A600000000000000000082 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				F1A600000000000000000002 /* FlagGuesser */,
+				F1A600000000000000000003 /* FlagGuesserTests */,
+				F1A600000000000000000001 /* RustCore */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		F1A600000000000000000093 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F1A600000000000000000094 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F1A600000000000000000033 /* docs in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		F1A600000000000000000021 /* Build libflagguesser.a */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = "Build libflagguesser.a";
+			outputPaths = (
+				"$(BUILT_PRODUCTS_DIR)/libflagguesser.a",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/bash;
+			shellScript = "exec \"$SRCROOT/build-rust.sh\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		F1A600000000000000000091 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F1A600000000000000000092 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		F1A6000000000000000000A1 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = F1A600000000000000000001 /* RustCore */;
+			targetProxy = F1A600000000000000000051 /* PBXContainerItemProxy */;
+		};
+		F1A6000000000000000000A2 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = F1A600000000000000000001 /* RustCore */;
+			targetProxy = F1A600000000000000000052 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		F1A6000000000000000000B1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ARCHS = arm64;
+				CLANG_ENABLE_MODULES = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_HEADER_SEARCH_PATHS = "$(SRCROOT)/include";
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG SCENES";
+				SWIFT_OBJC_BRIDGING_HEADER = include/flagguesser.h;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		F1A6000000000000000000B2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ARCHS = arm64;
+				CLANG_ENABLE_MODULES = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_HEADER_SEARCH_PATHS = "$(SRCROOT)/include";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OBJC_BRIDGING_HEADER = include/flagguesser.h;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		F1A6000000000000000000B3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Debug;
+		};
+		F1A6000000000000000000B4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Release;
+		};
+		F1A6000000000000000000B5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Flag Guesser";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.trivia-games";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = gr.flagguesser;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Debug;
+		};
+		F1A6000000000000000000B6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Flag Guesser";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.trivia-games";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = gr.flagguesser;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Release;
+		};
+		F1A6000000000000000000B7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = gr.flagguesser.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+			};
+			name = Debug;
+		};
+		F1A6000000000000000000B8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = gr.flagguesser.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		F1A600000000000000000010 /* Build configuration list for PBXProject "FlagGuesser" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F1A6000000000000000000B1 /* Debug */,
+				F1A6000000000000000000B2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F1A600000000000000000011 /* Build configuration list for PBXAggregateTarget "RustCore" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F1A6000000000000000000B3 /* Debug */,
+				F1A6000000000000000000B4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F1A600000000000000000012 /* Build configuration list for PBXNativeTarget "FlagGuesser" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F1A6000000000000000000B5 /* Debug */,
+				F1A6000000000000000000B6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F1A600000000000000000013 /* Build configuration list for PBXNativeTarget "FlagGuesserTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F1A6000000000000000000B7 /* Debug */,
+				F1A6000000000000000000B8 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = F1A6000000000000000000F0 /* Project object */;
+}

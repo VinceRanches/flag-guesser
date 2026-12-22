@@ -3,7 +3,7 @@ name = "flagguesser"
 version = "1.0.0"
 edition = "2024"
 rust-version = "1.88"
-description = "A flag quiz for Android, written in Rust on top of NativeActivity, OpenGL ES 3 and tiny-skia."
+description = "A flag quiz for Android and iOS, written in Rust with OpenGL ES 3, Metal and tiny-skia."
 license = "MIT"
 repository = "https://github.com/VinceRanches/flag-guesser"
 readme = "README.md"
@@ -17,7 +17,9 @@ crate-type = ["cdylib", "rlib"]
 
 [features]
 # Off-screen rendering on desktop Linux through Mesa's EGL + GLES 3 (used for screenshots).
-headless = []
+headless = ["scenes"]
+# The screens shown in docs/, for the screenshots and the iOS renderer test.
+scenes = []
 # Type-checks the Android glue on any host: `cargo check --features android-check`.
 android-check = []
 

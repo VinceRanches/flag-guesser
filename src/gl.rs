@@ -10,20 +10,16 @@
 //! - **image**: flags (colour, rounded corners) and text or icons
 //!   (single-channel coverage tinted with a colour).
 //!
-//! Rasterised flags, text and icons are cached as textures and dropped
-//! after a few seconds without use.
+//! Flags, text and icons are rasterised by [`crate::raster`], cached as
+//! textures and dropped after a few seconds without use.
 
 use std::collections::HashMap;
 use std::ffi::{CString, c_char, c_void};
 use std::rc::Rc;
 
-use tiny_skia::Transform;
-
-use crate::draw::{Align, Cmd, Frame, Rect, Rgba};
-use crate::pack::Icon;
-use crate::text::Weight;
+use crate::draw::{Cmd, Frame, Rect, Rgba};
+use crate::raster::{Image, Key, panel_quad};
 use crate::ui::Assets;
-use crate::vector::has_pale_edge;
 
 #[allow(non_camel_case_types, dead_code)]
 pub mod ffi {
@@ -197,28 +193,11 @@ impl Program {
     }
 }
 
-#[derive(Clone, PartialEq, Eq, Hash)]
-enum Key {
-    Flag {
-        index: usize,
-        width: u32,
-    },
-    Text {
-        text: String,
-        weight: Weight,
-        size_q: u32,
-    },
-    Icon {
-        icon: Icon,
-        size: u32,
-    },
-}
-
 struct Texture {
     id: GLuint,
     width: f32,
     height: f32,
-    /// Text: baseline offset. Flags: 1 when the flag needs a hairline edge.
+    /// See [`Image::extra`].
     extra: f32,
     last_used: u64,
 }
@@ -232,17 +211,7 @@ pub struct Renderer {
     frame: u64,
 }
 
-/// Flag textures come in a few sizes, 1.5× apart, so animations that
-/// change a flag's size don't rasterise it again every frame.
-fn flag_bucket(width: f32) -> u32 {
-    let mut b = 48.0f32;
-    while b < width && b < 2048.0 {
-        b *= 1.5;
-    }
-    b.round() as u32
-}
-
-unsafe fn upload(width: u32, height: u32, data: &[u8], single_channel: bool) -> GLuint {
+unsafe fn upload(image: &Image, single_channel: bool) -> GLuint {
     unsafe {
         let mut id = 0;
         glGenTextures(1, &mut id);
@@ -261,12 +230,12 @@ unsafe fn upload(width: u32, height: u32, data: &[u8], single_channel: bool) -> 
             TEXTURE_2D,
             0,
             internal,
-            width as GLsizei,
-            height as GLsizei,
+            image.width as GLsizei,
+            image.height as GLsizei,
             0,
             format,
             UNSIGNED_BYTE,
-            data.as_ptr() as *const c_void,
+            image.data.as_ptr() as *const c_void,
         );
         id
     }
@@ -293,62 +262,16 @@ impl Renderer {
     fn texture(&mut self, key: Key) -> &Texture {
         let frame = self.frame;
         let assets = &self.assets;
-        let t = self
-            .textures
-            .entry(key.clone())
-            .or_insert_with(|| match &key {
-                Key::Flag { index, width } => {
-                    let aspect = assets.pack.flags[*index].aspect();
-                    let h = ((*width as f32) * aspect).round().max(1.0) as u32;
-                    let s = *width as f32 / 8192.0;
-                    let pixmap = assets.pack.flag_drawing(*index).render(
-                        *width,
-                        h,
-                        Transform::from_scale(s, s),
-                    );
-                    let pale = has_pale_edge(&pixmap) as u8 as f32;
-                    let id = unsafe { upload(*width, h, pixmap.data(), false) };
-                    Texture {
-                        id,
-                        width: *width as f32,
-                        height: h as f32,
-                        extra: pale,
-                        last_used: frame,
-                    }
-                }
-                Key::Text {
-                    text,
-                    weight,
-                    size_q,
-                } => {
-                    let (mask, baseline) =
-                        assets.fonts.get(*weight).render(text, *size_q as f32 / 4.0);
-                    let id = unsafe { upload(mask.width(), mask.height(), mask.data(), true) };
-                    Texture {
-                        id,
-                        width: mask.width() as f32,
-                        height: mask.height() as f32,
-                        extra: baseline,
-                        last_used: frame,
-                    }
-                }
-                Key::Icon { icon, size } => {
-                    let s = *size as f32 / 8192.0;
-                    let mask = assets.pack.icon_drawing(*icon).render_mask(
-                        *size,
-                        *size,
-                        Transform::from_scale(s, s),
-                    );
-                    let id = unsafe { upload(*size, *size, mask.data(), true) };
-                    Texture {
-                        id,
-                        width: *size as f32,
-                        height: *size as f32,
-                        extra: 0.0,
-                        last_used: frame,
-                    }
-                }
-            });
+        let t = self.textures.entry(key).or_insert_with_key(|key| {
+            let image = key.rasterise(assets);
+            Texture {
+                id: unsafe { upload(&image, key.is_mask()) },
+                width: image.width as f32,
+                height: image.height as f32,
+                extra: image.extra,
+                last_used: frame,
+            }
+        });
         t.last_used = frame;
         t
     }
@@ -407,16 +330,7 @@ impl Renderer {
                     }
                     let p = &self.panel;
                     use_program(p);
-                    let reach = shadow * 1.25 + 2.0;
-                    p.rect(
-                        U::Quad,
-                        Rect::new(
-                            rect.x - reach,
-                            rect.y - reach,
-                            rect.w + 2.0 * reach,
-                            rect.h + 2.0 * reach,
-                        ),
-                    );
+                    p.rect(U::Quad, panel_quad(*rect, *shadow));
                     p.rect(U::Rect, *rect);
                     p.f(U::Radius, radius.min(rect.w / 2.0).min(rect.h / 2.0));
                     p.v4(U::Tint, *tint);
@@ -434,10 +348,7 @@ impl Renderer {
                     if *alpha <= 0.0 {
                         continue;
                     }
-                    let tex = self.texture(Key::Flag {
-                        index: *index,
-                        width: flag_bucket(rect.w),
-                    });
+                    let tex = self.texture(Key::flag(*index, rect.w));
                     let (id, pale) = (tex.id, tex.extra);
                     let p = &self.image;
                     use_program(p);
@@ -462,33 +373,20 @@ impl Renderer {
                     if color[3] <= 0.0 || text.is_empty() {
                         continue;
                     }
-                    let size_q = (size * 4.0).round() as u32;
-                    let advance = self
-                        .assets
-                        .fonts
-                        .get(*weight)
-                        .measure(text, size_q as f32 / 4.0);
-                    let tex = self.texture(Key::Text {
-                        text: text.clone(),
-                        weight: *weight,
-                        size_q,
-                    });
-                    let (id, w, h, baseline) = (tex.id, tex.width, tex.height, tex.extra);
-                    let left = match align {
-                        Align::Left => *x,
-                        Align::Center => x - advance / 2.0,
-                        Align::Right => x - advance,
-                    } - 2.0;
-                    let rect = Rect::new(left.round(), (y - baseline).round(), w, h);
+                    let key = Key::text(text, *weight, *size);
+                    let left = key.text_left(&self.assets, *x, *align);
+                    let tex = self.texture(key);
+                    let id = tex.id;
+                    let rect = Rect::new(left, (y - tex.extra).round(), tex.width, tex.height);
                     self.draw_mask(&mut use_program, id, rect, *color);
                 }
                 Cmd::Icon { rect, icon, color } => {
                     if color[3] <= 0.0 {
                         continue;
                     }
-                    let size = rect.w.round().max(1.0) as u32;
-                    let id = self.texture(Key::Icon { icon: *icon, size }).id;
-                    let r = Rect::new(rect.x.round(), rect.y.round(), size as f32, size as f32);
+                    let tex = self.texture(Key::icon(*icon, rect.w));
+                    let id = tex.id;
+                    let r = Rect::new(rect.x.round(), rect.y.round(), tex.width, tex.height);
                     self.draw_mask(&mut use_program, id, r, *color);
                 }
                 Cmd::Clip(Some(r)) => unsafe {

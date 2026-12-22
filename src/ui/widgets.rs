@@ -151,7 +151,7 @@ impl App {
         let mine = p.active == Some(id);
         // A little slack so a finger that drifts off the edge still counts.
         let slack = rect.inset(-12.0 * self.dp).contains(p.x, p.y);
-        let held = mine && p.down && slack && !(p.dragging && id == Id::List);
+        let held = mine && p.down && slack;
         let clicked = mine && p.released && slack && !p.dragging;
         (held, clicked)
     }
@@ -159,7 +159,8 @@ impl App {
     /// Animated press amount (0..1) for a widget.
     pub(super) fn press_amount(&mut self, id: Id, held: bool) -> f32 {
         let dt = self.dt;
-        let v = self.press.entry(id).or_insert(0.0);
+        let (v, drawn) = self.press.entry(id).or_default();
+        *drawn = self.time;
         super::approach(
             v,
             f32::from(u8::from(held)),
