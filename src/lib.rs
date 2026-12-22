@@ -7,6 +7,7 @@
 //!   drawings and the Manrope glyphs, rasterised with tiny-skia.
 //! - [`game`]: rules, answer matching and the save file.
 //! - [`ui`] builds a [`draw::Frame`] of commands each frame.
+//! - [`raster`] turns flags, text and icons into images for the renderer.
 //! - `gl` draws a frame with OpenGL ES 3 (Android and the `headless` feature).
 //! - `android` is the NativeActivity entry point.
 
@@ -19,6 +20,7 @@ pub mod gl;
 #[cfg(feature = "headless")]
 pub mod headless;
 pub mod pack;
+pub mod raster;
 pub mod text;
 pub mod ui;
 pub mod vector;
