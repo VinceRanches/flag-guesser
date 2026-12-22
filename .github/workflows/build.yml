@@ -48,3 +48,19 @@ jobs:
         with:
           name: flag-guesser-debug-apk
           path: flag-guesser.apk
+
+  ios:
+    # Intel, because GitHub is often short of arm64 Macs and then cancels the
+    # job. It only builds, so it can cross-compile the arm64 app.
+    runs-on: macos-26-intel
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-ios-sim
+      - uses: Swatinem/rust-cache@v2
+      - name: Install the Metal toolchain if the image lacks it
+        run: xcrun metal --version || xcodebuild -downloadComponent MetalToolchain
+      - name: Build for the simulator
+        run: ./build-ios.sh
