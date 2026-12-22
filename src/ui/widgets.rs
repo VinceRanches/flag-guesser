@@ -151,7 +151,7 @@ impl App {
         let mine = p.active == Some(id);
         // A little slack so a finger that drifts off the edge still counts.
         let slack = rect.inset(-12.0 * self.dp).contains(p.x, p.y);
-        let held = mine && p.down && slack && !(p.dragging && id == Id::List);
+        let held = mine && p.down && slack;
         let clicked = mine && p.released && slack && !p.dragging;
         (held, clicked)
     }

@@ -757,4 +757,59 @@ mod tests {
         }
         assert!(!app.is_animating(), "still busy: {:?}", app.press);
     }
+
+    #[test]
+    fn missed_list_scrolls_with_the_finger() {
+        let mut app = app();
+        let missed: Vec<usize> = (0..25).collect();
+        app.results = Some(Results {
+            score: 0,
+            out_of: 25,
+            missed,
+            new_best: false,
+        });
+        app.go(Screen::Results);
+        let mut t = 0.0;
+        let first = app.assets.pack.flags[0].name;
+        let last = app.assets.pack.flags[24].name;
+        let f = settle(&mut app, &mut t);
+        let (x, _) = find_text(&f, first).unwrap();
+        assert!(
+            find_text(&f, last).is_none(),
+            "the list is longer than the screen"
+        );
+
+        // Past the first few pixels, which could still be a tap, the rows
+        // follow the finger...
+        let y = 1500.0;
+        app.touch(Touch::Down(x, y));
+        t += 0.016;
+        app.frame(t);
+        let mut drag_to = |app: &mut App, y: f32| {
+            app.touch(Touch::Move(x, y));
+            t += 0.016;
+            find_text(&app.frame(t), first).unwrap().1
+        };
+        let before = drag_to(&mut app, y - 40.0);
+        let after = drag_to(&mut app, y - 100.0);
+        assert!((before - after - 60.0).abs() < 1.0, "{before} to {after}");
+
+        // ...and stop at the last one.
+        for _ in 0..20 {
+            app.touch(Touch::Up(x, y - 300.0));
+            t += 0.016;
+            app.frame(t);
+            app.touch(Touch::Down(x, y));
+            t += 0.016;
+            app.frame(t);
+            app.touch(Touch::Move(x, y - 300.0));
+            t += 0.016;
+            app.frame(t);
+        }
+        app.touch(Touch::Up(x, y - 300.0));
+        let f = settle(&mut app, &mut t);
+        assert!(find_text(&f, last).is_some());
+        assert!(find_text(&f, first).is_none());
+        assert_eq!(app.screen, Screen::Results);
+    }
 }
