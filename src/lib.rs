@@ -1,4 +1,4 @@
-//! Flag Guesser: a flag quiz for Android.
+//! Flag Guesser: a flag quiz for Android and iOS.
 //!
 //! The crate is split so that everything except the platform glue builds
 //! and tests on any host:
@@ -10,10 +10,13 @@
 //! - [`raster`] turns flags, text and icons into images for the renderer.
 //! - `gl` draws a frame with OpenGL ES 3 (Android and the `headless` feature).
 //! - `android` is the NativeActivity entry point.
+//! - `ffi` is the C API that the iOS app in `ios/` is built on.
 
 #[cfg(any(target_os = "android", feature = "android-check"))]
 mod android;
 pub mod draw;
+#[cfg(any(target_os = "ios", test))]
+mod ffi;
 pub mod game;
 #[cfg(any(target_os = "android", feature = "headless", feature = "android-check"))]
 pub mod gl;
