@@ -21,6 +21,8 @@ pub mod gl;
 pub mod headless;
 pub mod pack;
 pub mod raster;
+#[cfg(feature = "scenes")]
+pub mod scenes;
 pub mod text;
 pub mod ui;
 pub mod vector;
