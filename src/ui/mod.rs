@@ -162,7 +162,8 @@ pub struct App {
     events: VecDeque<Touch>,
     keys: VecDeque<Key>,
     pointer: Pointer,
-    press: HashMap<Id, f32>,
+    /// Press amount of each widget, with the time it was last drawn.
+    press: HashMap<Id, (f32, f64)>,
 
     dark: f32,
     light_bars: Option<bool>,
@@ -567,6 +568,8 @@ impl App {
             Screen::Results => self.results(&mut f),
         }
         self.end_input();
+        // A tapped button that is gone has nothing left to animate.
+        self.press.retain(|_, &mut (_, drawn)| drawn == time);
         self.busy = !self.settled();
         f
     }
@@ -584,7 +587,7 @@ impl App {
                     &self.assets.pack,
                     self.current_flag().unwrap_or(self.showcase),
                 )
-            && self.press.values().all(|&p| p == 0.0)
+            && self.press.values().all(|&(p, _)| p == 0.0)
             && self.scroll_velocity == 0.0
             && !self.pointer.down
             && self.events.is_empty()
@@ -732,5 +735,26 @@ mod tests {
         t += 0.016;
         app.frame(t);
         assert!(app.is_animating());
+    }
+
+    #[test]
+    fn goes_idle_after_a_tapped_button_disappears() {
+        let mut app = app();
+        let mut t = 0.0;
+        let f = settle(&mut app, &mut t);
+        let (x, y) = find_text(&f, "New game").unwrap();
+        app.touch(Touch::Down(x, y - 10.0));
+        settle(&mut app, &mut t);
+        assert_eq!(app.press[&Id::NewGame].0, 1.0, "held all the way down");
+        app.touch(Touch::Up(x, y - 10.0));
+        t += 0.016;
+        app.frame(t);
+        assert_eq!(app.screen, Screen::Play);
+        let end = t + IDLE_AFTER + 10.0;
+        while t < end {
+            t += 0.016;
+            app.frame(t);
+        }
+        assert!(!app.is_animating(), "still busy: {:?}", app.press);
     }
 }

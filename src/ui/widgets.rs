@@ -159,7 +159,8 @@ impl App {
     /// Animated press amount (0..1) for a widget.
     pub(super) fn press_amount(&mut self, id: Id, held: bool) -> f32 {
         let dt = self.dt;
-        let v = self.press.entry(id).or_insert(0.0);
+        let (v, drawn) = self.press.entry(id).or_default();
+        *drawn = self.time;
         super::approach(
             v,
             f32::from(u8::from(held)),
