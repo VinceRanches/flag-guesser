@@ -1,6 +1,7 @@
 /target
 /build
 *.apk
+*.ipa
 *.idsig
 *.jks
 *.keystore

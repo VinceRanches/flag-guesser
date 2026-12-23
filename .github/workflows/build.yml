@@ -58,9 +58,15 @@ jobs:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
         with:
-          targets: aarch64-apple-ios-sim
+          targets: aarch64-apple-ios, aarch64-apple-ios-sim
       - uses: Swatinem/rust-cache@v2
       - name: Install the Metal toolchain if the image lacks it
         run: xcrun metal --version || xcodebuild -downloadComponent MetalToolchain
       - name: Build for the simulator
         run: ./build-ios.sh
+      - name: Build unsigned IPA
+        run: ./build-ios.sh ipa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flag-guesser-unsigned-ipa
+          path: flag-guesser.ipa

@@ -1,7 +1,8 @@
 name: release
 
-# Push a tag like v1.0.0 (matching versionName in android/AndroidManifest.xml
-# and version in Cargo.toml) to publish a signed APK as a GitHub release.
+# Push a tag like v1.0.0 to publish a GitHub release with the signed APK and
+# the unsigned iOS app. The tag must match the version in Cargo.toml,
+# android/AndroidManifest.xml and the Xcode project.
 #
 # Needs these repository secrets:
 #   ANDROID_KEYSTORE_BASE64   the release keystore, base64-encoded
@@ -13,24 +14,31 @@ on:
     tags: ['v*']
 
 permissions:
-  contents: write
+  contents: read
 
 env:
   CARGO_TERM_COLOR: always
 
 jobs:
-  release:
+  version:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: Check the tag matches the app version
         run: |
-          manifest="$(sed -n 's/.*android:versionName="\([^"]*\)".*/\1/p' android/AndroidManifest.xml)"
           cargo="$(sed -n 's/^version = "\([^"]*\)"/\1/p' Cargo.toml | head -1)"
-          if [[ "$GITHUB_REF_NAME" != "v$manifest" || "$manifest" != "$cargo" ]]; then
-            echo "Tag $GITHUB_REF_NAME, manifest $manifest and Cargo.toml $cargo must agree" >&2
+          manifest="$(sed -n 's/.*android:versionName="\([^"]*\)".*/\1/p' android/AndroidManifest.xml)"
+          xcode="$(sed -n 's/.*MARKETING_VERSION = \(.*\);/\1/p' ios/FlagGuesser.xcodeproj/project.pbxproj | sort -u)"
+          if [[ "$GITHUB_REF_NAME" != "v$cargo" || "$manifest" != "$cargo" || "$xcode" != "$cargo" ]]; then
+            echo "Tag $GITHUB_REF_NAME, Cargo.toml $cargo, manifest $manifest and Xcode project $xcode must agree" >&2
             exit 1
           fi
+
+  apk:
+    runs-on: ubuntu-latest
+    needs: version
+    steps:
+      - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: aarch64-linux-android, armv7-linux-androideabi
@@ -45,10 +53,53 @@ jobs:
             echo "Missing ANDROID_KEYSTORE_BASE64 secret, see the README" >&2
             exit 1
           fi
-          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
-          KEYSTORE="$RUNNER_TEMP/release.jks" ANDROID_NDK_HOME="$ANDROID_NDK_LATEST_HOME" ./build.sh
-          mv flag-guesser.apk "flag-guesser-$GITHUB_REF_NAME.apk"
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.keystore"
+          KEYSTORE="$RUNNER_TEMP/release.keystore" ANDROID_NDK_HOME="$ANDROID_NDK_LATEST_HOME" ./build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apk
+          path: flag-guesser.apk
+          if-no-files-found: error
+
+  ipa:
+    # Intel for the same reason as in build.yml.
+    runs-on: macos-26-intel
+    needs: version
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-ios
+      - uses: Swatinem/rust-cache@v2
+      - name: Install the Metal toolchain if the image lacks it
+        run: xcrun metal --version || xcodebuild -downloadComponent MetalToolchain
+      - name: Build unsigned IPA
+        run: ./build-ios.sh ipa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ipa
+          path: flag-guesser.ipa
+          if-no-files-found: error
+
+  publish:
+    # Only once both files exist, so a release never lacks one of them.
+    runs-on: ubuntu-latest
+    needs: [apk, ipa]
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          merge-multiple: true
       - name: Publish release
+        # The file names have no version, so that the README's links to the
+        # latest release keep working.
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" "flag-guesser-$GITHUB_REF_NAME.apk" --title "$GITHUB_REF_NAME" --generate-notes
+          GH_REPO: ${{ github.repository }}
+          NOTES: |
+            - **Android:** `flag-guesser.apk`
+            - **iPhone:** `flag-guesser.ipa`, unsigned, for sideloading
+
+            [How to install them](https://github.com/${{ github.repository }}#download)
+        run: gh release create "$GITHUB_REF_NAME" flag-guesser.apk flag-guesser.ipa --title "$GITHUB_REF_NAME" --notes "$NOTES" --generate-notes
