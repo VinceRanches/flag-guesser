@@ -9,6 +9,25 @@ A flag quiz for Android and iOS, written in Rust. The game, the UI and the asset
   <img src="docs/results.png" width="24%" alt="Results with missed flags">
 </p>
 
+## Download
+
+| Phone | File | Needs |
+| --- | --- | --- |
+| Android | [flag-guesser.apk](https://github.com/VinceRanches/flag-guesser/releases/latest/download/flag-guesser.apk) | Android 7.0 or later |
+| iPhone | [flag-guesser.ipa](https://github.com/VinceRanches/flag-guesser/releases/latest/download/flag-guesser.ipa) | iOS 17 or later, and a computer to install it |
+
+Older versions are on the [Releases page](https://github.com/VinceRanches/flag-guesser/releases).
+
+**Android:** open the file on your phone. Android asks you to allow installs from your browser the first time.
+
+**iPhone:** the app isn't on the App Store, and iPhones only run apps that are signed. The file is unsigned, so you sign it with your own Apple ID, which a sideloading tool such as AltStore Classic does for you:
+
+1. Install AltStore on your iPhone from a [Mac](https://faq.altstore.io/altstore-classic/how-to-install-altstore-macos) or a [Windows PC](https://faq.altstore.io/altstore-classic/how-to-install-altstore-windows).
+2. Download `flag-guesser.ipa` on your iPhone.
+3. In AltStore, open *My Apps*, tap **+** and choose the file.
+
+With a free Apple ID, Apple makes sideloaded apps expire after 7 days. AltStore renews them in the background while your computer runs AltServer on the same Wi-Fi.
+
 ## Features
 
 - **195 flags**: every UN member and observer state, with alternative names also accepted ("Holland", "UK", "Burma", "Cote d'Ivoire", and so on).
@@ -62,24 +81,26 @@ adb install -r flag-guesser.apk
 
 `build.sh` finds the SDK in `ANDROID_HOME` or the default locations. It cross-compiles the library for arm64 and 32-bit ARM, builds resources with `aapt2`, then aligns and signs the APK, all without Gradle. Without `KEYSTORE`/`KEYSTORE_PASS`/`KEY_ALIAS` set, it signs with the local debug key.
 
-Every push to `main` is checked and built by [GitHub Actions](.github/workflows/build.yml), which uploads a debug-signed APK as an artifact and builds the iOS app for the simulator.
+Every push to `main` is checked and built by [GitHub Actions](.github/workflows/build.yml), which uploads a debug-signed APK and an unsigned iOS app as artifacts.
 
 ### Releases
 
-Pushing a tag such as `v1.0.0` runs the [release workflow](.github/workflows/release.yml). It checks that the tag matches `versionName` in the manifest and `version` in `Cargo.toml`, builds an APK signed with your release key, and attaches it to a GitHub release. It needs three repository secrets:
+Pushing a tag such as `v1.0.0` runs the [release workflow](.github/workflows/release.yml). It checks that the tag matches the version in `Cargo.toml`, the Android manifest and the Xcode project, then publishes a GitHub release with the APK, signed with your release key, and the unsigned iOS app.
+
+The key is made once. `openssl` asks for a new password, and `gh` asks for the same one:
 
 ```sh
-keytool -genkeypair -keystore release.jks -alias flagguesser -keyalg RSA -keysize 4096 -validity 10000
-gh secret set ANDROID_KEYSTORE_BASE64 < <(base64 -i release.jks)
+openssl req -x509 -newkey rsa:4096 -sha256 -days 10000 -nodes -subj "/CN=Flag Guesser" -keyout /dev/stdout -out /dev/stdout | openssl pkcs12 -export -name flagguesser -out release.keystore
+gh secret set ANDROID_KEYSTORE_BASE64 < <(base64 -i release.keystore)
 gh secret set ANDROID_KEYSTORE_PASSWORD
 gh secret set ANDROID_KEY_ALIAS --body flagguesser
 ```
 
-Keep `release.jks` and its password somewhere safe and out of the repository. Every future update must be signed with the same key.
+Keep `release.keystore` and its password somewhere safe and out of the repository. Every future update must be signed with the same key.
 
 ## Building the iOS app
 
-You need an Apple silicon Mac, [rustup](https://rustup.rs), and Xcode with its Metal toolchain. The project is made with Xcode 27.
+You need a Mac (Apple silicon to run it in the simulator), [rustup](https://rustup.rs), and Xcode with its Metal toolchain. The project is made with Xcode 27.
 
 ```sh
 rustup target add aarch64-apple-ios aarch64-apple-ios-sim
@@ -88,6 +109,8 @@ xcodebuild -downloadComponent MetalToolchain    # once, if Xcode doesn't have it
 xcrun simctl install booted target/ios/Build/Products/Release-iphonesimulator/FlagGuesser.app
 xcrun simctl launch booted gr.flagguesser
 ```
+
+`./build-ios.sh ipa` builds `flag-guesser.ipa` for iPhones, the same unsigned file as in a release.
 
 To run it on an iPhone (iOS 17 or later), open `ios/FlagGuesser.xcodeproj`, choose your team under *Signing & Capabilities*, and press Run. Xcode builds the Rust core itself, through [`ios/build-rust.sh`](ios/build-rust.sh).
 
